@@ -16,7 +16,7 @@
 - 新增 100 条网站基准 `tests/bench100.py` / `tests/test_bench.py`（50 条正规 + 50 条钓鱼/隐藏链接，含 JS 对拍）。
 
 ### 开源整理
-- 新增 MIT `LICENSE`；README 增加开源协议说明。
+- 新增 CC BY-NC-SA 4.0 `LICENSE`；README 增加开源协议说明。
 - `tools/sync_plugin.py` 同时同步 `tests/link_cases.py`。
 - 版本号统一为 2.2.0（数据文件、引擎、镜像标签）。
 - 去掉测试脚本里写死的本机路径，改为 `TRANCO_CSV` 环境变量或仓库根目录的 `top-1m.csv`。

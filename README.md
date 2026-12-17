@@ -73,10 +73,14 @@ tests/            测试与对拍
 
 ## 开源协议 / License
 
-本项目采用 **MIT License**（见 [`LICENSE`](LICENSE)）。
+本项目采用 **CC BY-NC-SA 4.0（署名-非商业性使用-相同方式共享 4.0）** 协议（见 [`LICENSE`](LICENSE)）。
 
-**允许个人与企业免费商业化使用（商用）、修改和二次分发**，只需在副本中保留版权声明和许可声明。
+- **允许**：个人学习、研究、非商业用途使用和二次开发（修改/衍生）。
+- **禁止**：任何形式的商业化使用（商用），以及将修改后的版本私有闭源或用于商业盈利（衍生作品须保留署名并以相同协议开源）。
 
-This project is released under the **MIT License**, which permits free use, modification, distribution and commercial use by individuals and companies.
+This project is licensed under **CC BY-NC-SA 4.0 (Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International)**.
 
-第三方组件 `promo/qrcode.js` 同为 MIT 许可，见 `THIRD_PARTY_NOTICES.txt`。
+- **Allowed**: personal study, research, non-commercial use, and modification / derivative works for non-commercial purposes, with attribution.
+- **Not allowed**: any commercial use, or making modified versions private/closed-source or using them for commercial profit. Derivative works must keep attribution and be shared under the same license.
+
+第三方组件 `promo/qrcode.js` 的许可见 `THIRD_PARTY_NOTICES.txt`。
