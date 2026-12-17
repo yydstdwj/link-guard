@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>反诈链接体检 · 部署说明（给学校信息技术老师）</title>
+<style>
+@page{size:A4;margin:11mm 12mm}
+*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;font-family:"Noto Sans CJK SC","Source Han Sans SC","PingFang SC","Microsoft YaHei",sans-serif;font-size:9.6pt;line-height:1.45;color:#16213a}
+h1{font-size:17pt;margin:0;color:#1f4fd1}
+.lead{color:#4a5672;margin:1mm 0 3mm}
+h2{font-size:11.5pt;margin:3.2mm 0 1.4mm;padding-left:2mm;border-left:3pt solid #1f4fd1}
+table{width:100%;border-collapse:collapse;font-size:9pt}
+th,td{border:0.6pt solid #c9d1e0;padding:1.3mm 2mm;vertical-align:top;text-align:left}
+th{background:#eef2fb}
+code{font-family:"DejaVu Sans Mono",Consolas,monospace;font-size:8.4pt;background:#f1f3f8;padding:0 1mm;border-radius:1mm;word-break:break-all}
+ol,ul{margin:0.5mm 0;padding-left:5mm}
+li{margin:0.4mm 0}
+.two{display:flex;gap:5mm}.two>div{flex:1}
+.box{background:#fff8e1;border-radius:2mm;padding:2mm 3mm;margin-top:2mm}
+.foot{margin-top:2.5mm;font-size:8.2pt;color:#5d6779}
+</style>
+</head>
+<body>
+<h1>反诈链接体检 · 部署说明</h1>
+<div class="lead">给学校信息技术老师 / 派出所宣传民警。学生把可疑链接或短信粘贴进网页，立即看到风险等级、原因和防骗建议。三种部署方式任选其一，都<b>不需要联网下载依赖</b>。</div>
+
+<h2>一、选一种方式</h2>
+<table>
+<tr><th style="width:21%">方式</th><th style="width:24%">适合</th><th>步骤（在解压后的 <code>link_guard_deploy</code> 文件夹里操作）</th></tr>
+<tr><td><b>A. Docker</b>（推荐，服务器）</td><td>学校有 Linux 服务器 / NAS，已装 Docker</td><td><code>docker compose up -d</code> → 浏览器打开 <code>http://服务器IP:8080/</code><br>改端口：<code>LG_HOST_PORT=80 docker compose up -d</code>；拉不到 python 镜像时按 Dockerfile 开头注释换镜像源。</td></tr>
+<tr><td><b>B. 一键脚本</b>（无 Docker）</td><td>任意一台 Windows 电脑或 Linux 主机</td><td>先装 Python 3.8 以上（Windows 安装时勾选 “Add python.exe to PATH”）。<br>Windows：双击 <code>start.bat</code>；Linux：<code>bash start.sh</code>。窗口里会显示本机 IP，手机连同一网络访问 <code>http://本机IP:8080/</code>。首次运行请在防火墙提示中“允许访问”。</td></tr>
+<tr><td><b>C. 纯离线静态版</b></td><td>没有服务器；或放到学校官网 / 任意静态空间</td><td>用 <code>static_site</code> 文件夹（或 <code>link_guard_offline_v2.zip</code>）：双击 <code>index.html</code> 即可离线使用；或把整个文件夹上传到网站空间。检测全部在浏览器里完成，<b>没有服务器、不上传任何内容</b>。需要较新浏览器（iOS 16.4+ 等）。</td></tr>
+</table>
+
+<div class="two">
+<div>
+<h2>二、改成你们学校的名字</h2>
+<ul>
+<li>编辑 <code>config/site.json</code>（记事本即可，保留引号和逗号）：<br><code>org_name</code> 显示单位，如“XX中学 × XX派出所”；<code>hotline_text</code> 热线说明；<code>contact_text</code> 学校保卫处/社区民警电话；<code>footer_text</code> 页脚。</li>
+<li>Logo：把图片放进 <code>config/</code> 文件夹，<code>"logo": "custom/logo.png"</code>。</li>
+<li>改完重启：Docker 用 <code>docker compose restart</code>；脚本方式关掉窗口重新运行。</li>
+<li>静态版：运行 <code>python3 tools/build_static.py</code> 重新生成，或直接改 <code>static_site/config.js</code>。</li>
+<li>防骗知识卡片、测验题：<code>web/assets/content.js</code>。</li>
+</ul>
+<h2>三、打印海报</h2>
+<ul>
+<li>把 <code>config/site.json</code> 的 <code>promo_url</code> 改成学生实际能打开的网址。</li>
+<li>运行 <code>python3 tools/make_promo.py</code> → 生成 <code>promo/poster.pdf</code>（A4，带二维码）。</li>
+<li>没有 Chrome 时：改 <code>promo/promo_config.js</code>，用浏览器打开 <code>promo/poster.html</code> → 打印 → A4、边距“无”、勾选“背景图形”。</li>
+<li><b>打印前请用手机实际扫一次码</b>，确认能打开。</li>
+</ul>
+</div>
+<div>
+<h2>四、网络与上线</h2>
+<ul>
+<li><b>只在校园网用</b>：放在内网服务器即可，学生连校园 Wi-Fi 访问。</li>
+<li><b>让家里也能用</b>：需要公网地址。境内服务器对外提供网站须按规定办理 ICP 备案；或把静态版放到已备案的学校官网下。</li>
+<li>建议用 Nginx 等加 HTTPS 反向代理；此时把 <code>server.trust_proxy</code> 设为 <code>true</code>，限流才按真实访客计算。</li>
+<li>对接其他系统：<code>POST /api/check</code>，JSON <code>{"text":"链接或短信"}</code>，返回风险等级、原因、建议；默认每个 IP 每分钟 30 次（<code>rate_limit_per_minute</code>）。</li>
+</ul>
+<h2>五、隐私与安全</h2>
+<ul>
+<li>默认<b>不写访问日志、不保存输入内容</b>；新式浏览器在手机本地检测，内容不出手机。</li>
+<li>匿名统计默认关闭；开启（<code>"stats_enabled": true</code>）后只累计各风险等级的次数，在 <code>/api/stats</code> 查看。</li>
+<li>工具不会访问学生提交的链接，因此看不到短链接背后的真实地址。</li>
+<li>无账号、无 Cookie、无第三方统计和广告；容器以非 root、只读方式运行。</li>
+</ul>
+</div>
+</div>
+
+<div class="box"><b>使用口径（请向学生说明）：</b>结果分“高度可疑 / 可疑 / 注意 / 未见异常 / 无法判断”五档，工具<b>永远不会说某个链接“安全”</b>。没查出问题不代表没有风险；拿不准就拨打 <b>96110</b> 反诈专线咨询，已经被骗立即拨打 <b>110</b>。建议同时引导安装「国家反诈中心」App（官方应用商店下载）。</div>
+<div class="foot">自检：<code>python3 -m unittest discover -s tests</code>（需要时用 Node.js 对拍网页版与服务器版结果）。版本 2.1.0 · 检测规则与 AstrBot 插件 link-guard 同源。</div>
+</body>
+</html>

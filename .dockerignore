@@ -1,0 +1,8 @@
+tests
+tools
+promo
+static_site
+docs
+*.zip
+**/__pycache__
+.git

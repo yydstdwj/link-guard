@@ -1,0 +1,11 @@
+本项目包含的第三方代码
+======================
+
+promo/qrcode.js —— QR Code Generator for JavaScript 1.4.4
+  Copyright (c) 2009 Kazuhiko Arase
+  MIT License：http://www.opensource.org/licenses/mit-license.php
+  仅用于生成宣传海报上的二维码（不在检测网页里使用）。
+  “QR Code” 是株式会社 DENSO WAVE 的注册商标。
+
+其余代码、规则库和文案为本项目编写。防骗知识内容依据的官方公开信息，见 web/assets/content.js 中各卡片的来源链接。
+测试中用到的 Tranco 热门域名榜（https://tranco-list.eu/）未随本包分发。

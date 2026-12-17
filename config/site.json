@@ -1,0 +1,27 @@
+{
+  "_说明": "管理员配置文件。改完后重启服务（Docker：docker compose restart；脚本：重新运行 start）。所有文字字段都会原样显示在网页上。",
+
+  "site_title": "反诈链接体检",
+  "org_name": "XX中学 × XX派出所",
+  "logo": "",
+  "_logo说明": "留空则不显示。把 logo 图片（png/jpg/svg）放进本 config 文件夹，这里填 custom/文件名，例如 custom/logo.png。",
+  "hotline_text": "拿不准就打 96110 反诈专线咨询（部分地区用手机拨打需加拨区号）；已经被骗、转了钱，立即拨打 110 报警。",
+  "contact_text": "",
+  "_contact说明": "可选，如：学校保卫处 0000-00000000 / 社区民警 XXX。留空不显示。",
+  "footer_text": "本工具只做风险提示，结果仅供参考，不能代替公安机关的判断。",
+
+  "promo_url": "http://192.168.1.100:8080/",
+  "_promo说明": "海报二维码指向的网址。部署好后改成学生实际能访问的地址，再运行 python3 tools/make_promo.py 重新生成海报。",
+
+  "stats_enabled": false,
+  "_stats说明": "匿名统计，默认关闭。开启后只累计“各风险档位的检测次数”，不记录输入内容、不记录 IP。",
+
+  "server": {
+    "host": "0.0.0.0",
+    "port": 8080,
+    "rate_limit_per_minute": 240,
+    "trust_proxy": false,
+    "_trust_proxy说明": "只有放在 Nginx 等反向代理后面时才改为 true（按 X-Forwarded-For 识别来源做限流）。",
+    "max_body_bytes": 65536
+  }
+}

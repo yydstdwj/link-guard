@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+*.zip
+.env
+.env.*
+*.log
+# 测试生成物
+tests/parity/corpus.json
+tests/parity/py_out.json
+# 由 tools/build_static.py 生成
+static_site/
+# Tranco 榜单（体积大、需自行下载：TRANCO_CSV=... 或放在仓库根目录）
+top-1m.csv

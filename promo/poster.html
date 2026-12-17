@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>反诈链接体检 · 宣传海报（A4）</title>
+<!-- 用法：改 promo_config.js 里的网址和名称 → 用浏览器打开本文件 → 打印 → 纸张 A4、边距“无”、勾选“背景图形” → 另存为 PDF 或直接打印。
+     也可以运行 python3 tools/make_promo.py 自动生成 poster.pdf。 -->
+<style>
+@page{size:A4;margin:0}
+*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+html,body{margin:0;padding:0}
+body{font-family:"Noto Sans CJK SC","Source Han Sans SC","PingFang SC","Microsoft YaHei",sans-serif;color:#13203d}
+.page{width:210mm;height:297mm;position:relative;overflow:hidden;background:#fff}
+.top{background:linear-gradient(160deg,#1f4fd1 0%,#1636a0 100%);color:#fff;padding:14mm 14mm 10mm;height:92mm;position:relative}
+.org{font-size:16pt;letter-spacing:1pt;opacity:.95;display:flex;align-items:center;gap:4mm}
+.org img{height:13mm;background:#fff;border-radius:2mm;padding:1mm}
+.kicker{margin-top:9mm;font-size:20pt;font-weight:700;color:#ffd34d}
+h1{margin:2mm 0 0;font-size:50pt;letter-spacing:3pt;line-height:1.1}
+.sub{margin-top:4mm;font-size:16pt;opacity:.95}
+.qrwrap{position:absolute;left:50%;top:76mm;transform:translateX(-50%);background:#fff;border-radius:6mm;padding:6mm 6mm 4mm;box-shadow:0 2mm 6mm rgba(0,0,0,.18);text-align:center;width:96mm}
+#qr svg{width:84mm;height:84mm;display:block}
+.scan{font-size:17pt;font-weight:700;color:#1f4fd1;margin-top:2mm}
+.url{font-size:10.5pt;color:#55607a;word-break:break-all;margin-top:1mm;font-family:"DejaVu Sans Mono",Consolas,monospace}
+.mid{position:absolute;top:196mm;left:12mm;right:12mm}
+.three{display:flex;gap:4mm}
+.three div{flex:1;background:#fdecea;border-radius:4mm;padding:4mm 2mm;text-align:center;font-size:17pt;font-weight:700;color:#b3261e}
+.three small{display:block;font-size:10pt;font-weight:400;color:#6b2a25;margin-top:1mm}
+.types{margin-top:5mm;font-size:12pt;color:#33405c;text-align:center;line-height:1.7}
+.types b{color:#13203d}
+.bottom{position:absolute;bottom:0;left:0;right:0;background:#13203d;color:#fff;padding:6mm 12mm 7mm;text-align:center}
+.hot{font-size:21pt;font-weight:700;letter-spacing:1pt}
+.hot span{color:#ffd34d}
+.app{font-size:11.5pt;margin-top:2mm;opacity:.92}
+.priv{font-size:9.5pt;margin-top:2mm;opacity:.7}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="top">
+    <div class="org"><img id="logo" alt="" hidden><span id="org"></span></div>
+    <div class="kicker">收到可疑链接、短信？</div>
+    <h1>先扫码体检</h1>
+    <div class="sub">粘贴链接或整段消息，马上看有没有诈骗特征</div>
+  </div>
+  <div class="qrwrap">
+    <div id="qr"></div>
+    <div class="scan">📱 手机扫一扫</div>
+    <div class="url" id="url"></div>
+  </div>
+  <div class="mid">
+    <div class="three">
+      <div>不点<small>陌生链接、二维码</small></div>
+      <div>不说<small>验证码、密码</small></div>
+      <div>不转<small>陌生人、“客服”、“警察”</small></div>
+    </div>
+    <div class="types">高发骗局：<b>刷单返利</b> · <b>冒充电商客服</b> · <b>游戏账号交易</b> · <b>“注销校园贷”</b><br><b>冒充公检法</b> · <b>网恋+投资（杀猪盘）</b> · <b>冒充老师熟人</b> · <b>虚假贷款</b></div>
+  </div>
+  <div class="bottom">
+    <div class="hot">拿不准就打 <span>96110</span> · 被骗立即打 <span>110</span></div>
+    <div class="app">安装「国家反诈中心」App：请在手机自带的官方应用商店搜索下载</div>
+    <div class="priv">本工具不保存、不记录你输入的内容；结果仅供参考，不能代替公安机关的判断。</div>
+  </div>
+</div>
+<script src="qrcode.js"></script>
+<script src="promo_config.js"></script>
+<script>
+(function () {
+  var P = window.PROMO || {};
+  var url = P.promo_url || 'http://example.invalid/';
+  document.getElementById('org').textContent = P.org_name || '';
+  document.getElementById('url').textContent = url;
+  if (P.logo_file) { var l = document.getElementById('logo'); l.src = P.logo_file; l.hidden = false; }
+  qrcode.stringToBytes = qrcode.stringToBytesFuncs['UTF-8'];
+  var q = qrcode(0, 'M');
+  q.addData(url);
+  q.make();
+  document.getElementById('qr').innerHTML = q.createSvgTag({ cellSize: 4, margin: 8, scalable: true });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+# 一条命令启动：docker compose up -d
+# 然后浏览器打开 http://服务器IP:8080/
+# 改名称/热线/logo：编辑 config/site.json（logo 图片也放在 config/ 里），然后 docker compose restart
+services:
+  linkguard:
+    build:
+      context: .
+      args:
+        BASE_IMAGE: ${BASE_IMAGE:-python:3.12-slim}
+    image: linkguard-web:2.2.0
+    container_name: linkguard
+    restart: unless-stopped
+    ports:
+      - "${LG_HOST_PORT:-8080}:8080"
+    volumes:
+      - ./config:/app/config:ro
+    environment:
+      # 放在 Nginx 等反向代理后面时改为 true，限流才会按真实访客 IP 计算
+      - LG_TRUST_PROXY=${LG_TRUST_PROXY:-false}
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    # 访问日志默认关闭（隐私），这里只保留启动信息
+    logging:
+      driver: json-file
+      options: { max-size: "1m", max-file: "2" }

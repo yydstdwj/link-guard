@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#1f4fd1">
+<title>反诈链接体检</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <img id="org-logo" class="logo" alt="" hidden>
+    <div>
+      <h1 id="site-title">反诈链接体检</h1>
+      <div id="org-name" class="org"></div>
+    </div>
+  </div>
+  <nav class="tabs" role="tablist">
+    <a href="#check" data-tab="check" role="tab">查链接</a>
+    <a href="#learn" data-tab="learn" role="tab">防骗知识</a>
+    <a href="#quiz" data-tab="quiz" role="tab">小测验</a>
+    <a href="#privacy" data-tab="privacy" role="tab">隐私说明</a>
+  </nav>
+</header>
+
+<main>
+  <!-- ═══ 检测 ═══ -->
+  <section id="tab-check" class="tab">
+    <p class="intro">把收到的<b>链接</b>或<b>整段短信、聊天消息</b>粘贴到下面，帮你看看有没有诈骗特征。</p>
+    <textarea id="input" rows="5" maxlength="5000" placeholder="例如：【快递】您的包裹派送失败，请点击 http://… 重新填写地址"></textarea>
+    <div class="row">
+      <button id="btn-check" class="primary">开始检测</button>
+      <button id="btn-paste" class="ghost" type="button">粘贴</button>
+      <button id="btn-clear" class="ghost" type="button">清空</button>
+    </div>
+    <div class="examples">试一试：
+      <button type="button" class="chip" data-ex="0">仿冒网址</button>
+      <button type="button" class="chip" data-ex="1">刷单短信</button>
+      <button type="button" class="chip" data-ex="2">冒充公检法</button>
+      <button type="button" class="chip" data-ex="3">官方网址</button>
+    </div>
+    <div id="engine-warn" class="warn" hidden></div>
+    <div id="result" aria-live="polite"></div>
+    <div class="hotline">
+      <div class="hl-title">☎️ 拿不准怎么办？</div>
+      <div id="hotline-text"></div>
+      <div class="hl-app">推荐安装 <b>「国家反诈中心」App</b>（公安部刑事侦查局出品），请在手机自带的官方应用商店搜索下载，不要通过别人发来的链接安装。</div>
+      <div id="contact-text" class="hl-contact" hidden></div>
+    </div>
+  </section>
+
+  <!-- ═══ 防骗知识 ═══ -->
+  <section id="tab-learn" class="tab" hidden>
+    <p class="intro">下面是公安机关公布的常见诈骗类型，以及它们的套路和识破方法。点开卡片看详情。</p>
+    <div id="cards"></div>
+    <p class="note">内容依据公安部、各地公安机关、教育部等公开发布的信息编写，原文链接见每张卡片底部。</p>
+  </section>
+
+  <!-- ═══ 小测验 ═══ -->
+  <section id="tab-quiz" class="tab" hidden>
+    <div id="quiz"></div>
+  </section>
+
+  <!-- ═══ 隐私说明 ═══ -->
+  <section id="tab-privacy" class="tab" hidden>
+    <h2>隐私说明</h2>
+    <ul class="plain">
+      <li><b>检测在你的手机上完成。</b>你输入的链接和消息由浏览器里的检测程序直接分析，<b>不会上传</b>、不会保存。</li>
+      <li id="privacy-fallback"><b>例外：</b>如果你的浏览器版本太旧、运行不了本地检测程序，网页会把内容发给本站服务器检测。服务器只在内存中处理这一次请求，<b>不写日志、不保存内容</b>。</li>
+      <li><b>我们不会打开你提交的链接。</b>检测只看网址本身的特征，不访问对方网站，所以不会替你“点开”可疑链接，也无法看到短链接背后的真实地址。</li>
+      <li id="privacy-stats-off"><b>不做统计。</b>本站未开启任何统计。</li>
+      <li id="privacy-stats-on" hidden><b>匿名统计已开启：</b>只累计“各风险档位的检测次数”（例如今天有多少次“高度可疑”），不包含你输入的内容，也不记录 IP 或设备信息。</li>
+      <li><b>没有账号、没有 Cookie、没有第三方统计或广告代码</b>，页面也不会从其他网站加载任何东西。</li>
+    </ul>
+    <h2>检测结果怎么理解</h2>
+    <ul class="plain">
+      <li><span class="lv lv-high">高度可疑</span> 命中多项已知诈骗特征，请不要点击、不要转账。</li>
+      <li><span class="lv lv-suspicious">可疑</span> 有明显风险，核实清楚之前不要操作。</li>
+      <li><span class="lv lv-notice">注意</span> 有值得留意的地方，按提示核实。</li>
+      <li><span class="lv lv-safe">未见异常</span> 链接属于已收录的官方网站，但不代表绝对没有风险。</li>
+      <li><span class="lv lv-unknown">无法判断</span> 没发现已知风险特征，但新出现的诈骗网站可能查不出来，陌生来源仍需核实。</li>
+    </ul>
+    <p class="note">本工具只做风险提示，<b>永远不会说一个链接“安全”</b>。检测规则依据公开的诈骗特征编写，可能漏判或误判，结果仅供参考，不能代替公安机关的判断。</p>
+    <p class="note" id="version-line"></p>
+  </section>
+</main>
+
+<footer>
+  <div id="footer-text"></div>
+  <div class="small">不确定就拨打 <a href="tel:96110"><b>96110</b></a> 咨询 · 已被骗请立即拨打 <b>110</b></div>
+</footer>
+
+<script src="config.js"></script>
+<script src="assets/lg-data.js"></script>
+<script src="assets/engine.js"></script>
+<script src="assets/content.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
